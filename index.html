@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PE &amp; Sports Hub — Product Launcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-decoration" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M5.6 5.6l12.8 12.8"></path>
+            <path d="M18.4 5.6L5.6 18.4"></path>
+            <path d="M12 3a9 9 0 0 0 0 18"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 id="hubTitle">PE &amp; Sports Hub</h1>
+          <p id="hubSubtitle">All your PE &amp; sports team apps in one place</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="manageModeBtn" class="btn btn-secondary" type="button" title="Toggle edit &amp; delete mode">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span id="manageModeLabel">Manage</span>
+        </button>
+
+        <button id="addAppBtn" class="btn btn-primary" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Add App</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="container">
+    <!-- Controls Bar: Search + Category Filter -->
+    <section class="controls-bar" aria-label="Filter and search apps">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search PE &amp; sports apps..." autocomplete="off" />
+      </div>
+
+      <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="App categories">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Manage Mode Banner -->
+    <div id="manageBanner" class="manage-banner hidden" role="status">
+      <div class="manage-banner-left">
+        <span class="pulse-dot"></span>
+        <span><strong>Manage Mode Active:</strong> Click any app card to edit or remove it, or back up your hub.</span>
+      </div>
+      <div class="manage-banner-actions">
+        <button id="exportBtn" class="btn btn-ghost btn-sm" type="button">Export JSON</button>
+        <button id="importBtn" class="btn btn-ghost btn-sm" type="button">Import JSON</button>
+        <input id="importFileInput" type="file" accept="application/json" class="hidden" />
+        <button id="resetDemoBtn" class="btn btn-ghost btn-sm" type="button">Reset Samples</button>
+      </div>
+    </div>
+
+    <!-- App Launcher Grid -->
+    <section id="appGrid" class="app-grid" aria-label="Product Applications">
+      <!-- Rendered dynamically -->
+    </section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="empty-state hidden">
+      <div class="empty-icon">🏅</div>
+      <h2>No apps found</h2>
+      <p id="emptyStateText">Add your first PE or sports team product to start building your hub.</p>
+      <button id="emptyAddBtn" class="btn btn-primary" type="button">+ Add Your First App</button>
+    </section>
+  </main>
+
+  <!-- Add / Edit App Modal -->
+  <div id="appModalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add New Product App</h2>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="appForm" class="modal-body">
+        <input type="hidden" id="appIdInput" />
+
+        <!-- Live Icon Preview -->
+        <div class="preview-strip">
+          <div id="previewTile" class="app-icon-tile preview-tile">
+            <span id="previewIconContent">🏀</span>
+          </div>
+          <div class="preview-meta">
+            <div id="previewName" class="preview-name">New Product App</div>
+            <div id="previewCategory" class="preview-category">PE Lessons</div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="appNameInput">App Name <span class="req">*</span></label>
+            <input id="appNameInput" type="text" placeholder="e.g., Basketball Playbook" maxlength="40" required />
+          </div>
+
+          <div class="form-group">
+            <label for="appCategoryInput">Category</label>
+            <input id="appCategoryInput" type="text" list="categorySuggestions" placeholder="e.g., PE Lessons, Sports Team" maxlength="24" />
+            <datalist id="categorySuggestions">
+              <option value="PE Lessons"></option>
+              <option value="Sports Teams"></option>
+              <option value="Fitness & Testing"></option>
+              <option value="Tournaments"></option>
+              <option value="Team Admin"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="appUrlInput">App URL / Link <span class="req">*</span></label>
+          <input id="appUrlInput" type="text" placeholder="https://your-app-link.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="appDescInput">Short Description</label>
+          <input id="appDescInput" type="text" placeholder="Optional brief note (e.g., Track beep test scores &amp; attendance)" maxlength="80" />
+        </div>
+
+        <!-- Icon Picker -->
+        <div class="form-group">
+          <div class="label-row">
+            <label>App Icon</label>
+            <div class="icon-source-tabs">
+              <button type="button" class="mini-tab active" data-icon-mode="emoji">Sports Icons</button>
+              <button type="button" class="mini-tab" data-icon-mode="image">Custom Image</button>
+            </div>
+          </div>
+
+          <div id="emojiPickerPanel" class="emoji-grid">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div id="imagePickerPanel" class="image-upload-panel hidden">
+            <div class="image-upload-row">
+              <input id="appImageUrlInput" type="text" placeholder="Paste image URL or upload a logo..." />
+              <label class="btn btn-secondary btn-sm upload-label">
+                Upload
+                <input id="appImageFileInput" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <p class="helper-text">Tip: Square PNG or SVG logos look sharpest on app icons.</p>
+          </div>
+        </div>
+
+        <!-- Color Picker -->
+        <div class="form-group">
+          <label>Icon Background Color</label>
+          <div class="color-picker-row">
+            <div id="colorSwatches" class="color-swatches">
+              <!-- Rendered by JS -->
+            </div>
+            <label class="custom-color-trigger" title="Pick custom color">
+              <input id="customColorInput" type="color" value="#2563eb" />
+              <span>Custom</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Open Target -->
+        <div class="form-group checkbox-row">
+          <label class="toggle-label">
+            <input id="openNewTabInput" type="checkbox" checked />
+            <span>Open app in a new browser tab</span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button id="deleteAppBtn" class="btn btn-danger hidden" type="button">Delete App</button>
+          <div class="modal-footer-right">
+            <button id="cancelModalBtn" class="btn btn-secondary" type="button">Cancel</button>
+            <button id="saveAppBtn" class="btn btn-primary" type="submit">Save App</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
