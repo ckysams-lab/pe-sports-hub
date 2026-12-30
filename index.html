@@ -1,18 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PE &amp; Sports Hub — Product Launcher</title>
+  <title>體育及校隊應用程式中心 — 教師專用</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="bg-decoration" aria-hidden="true"></div>
 
-  <!-- Top Navigation Header -->
+  <!-- 教師專用登入鎖畫面 -->
+  <div id="teacherLockOverlay" class="lock-overlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="lock-card">
+      <div class="lock-badge">教師專用</div>
+      <div class="brand-logo lock-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h2 id="lockTitle">體育及校隊應用程式中心</h2>
+      <p class="lock-subtitle">此平台僅供體育科教師及教練使用，請輸入教師密碼以進入。</p>
+
+      <form id="unlockForm" class="lock-form">
+        <input
+          id="passcodeInput"
+          type="password"
+          inputmode="text"
+          placeholder="請輸入教師密碼"
+          autocomplete="current-password"
+          required
+        />
+        <p id="lockError" class="lock-error hidden">密碼不正確，請再試一次。</p>
+
+        <label class="toggle-label lock-remember">
+          <input id="rememberDeviceInput" type="checkbox" />
+          <span>在此私人裝置保持登入狀態</span>
+        </label>
+
+        <button class="btn btn-primary lock-submit" type="submit">解鎖進入</button>
+      </form>
+      <p class="lock-hint">預設密碼：<code>2026</code>（登入後可在「管理模式」隨時更改）</p>
+    </div>
+  </div>
+
+  <!-- 頂部導覽列 -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -25,18 +60,29 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1 id="hubTitle">PE &amp; Sports Hub</h1>
-          <p id="hubSubtitle">All your PE &amp; sports team apps in one place</p>
+          <div class="brand-title-row">
+            <h1 id="hubTitle">體育及校隊應用程式中心</h1>
+            <span class="teacher-pill">教師專用</span>
+          </div>
+          <p id="hubSubtitle">集中管理所有體育科教學及校隊自製產品與工具</p>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <button id="manageModeBtn" class="btn btn-secondary" type="button" title="Toggle edit &amp; delete mode">
+        <button id="lockHubBtn" class="btn btn-secondary" type="button" title="立即鎖定畫面">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span class="hide-mobile">鎖定</span>
+        </button>
+
+        <button id="manageModeBtn" class="btn btn-secondary" type="button" title="切換編輯與刪除模式">
           <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 20h9"></path>
             <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
           </svg>
-          <span id="manageModeLabel">Manage</span>
+          <span id="manageModeLabel">管理</span>
         </button>
 
         <button id="addAppBtn" class="btn btn-primary" type="button">
@@ -44,63 +90,64 @@
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
-          <span>Add App</span>
+          <span>新增應用</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Workspace -->
+  <!-- 主要內容區 -->
   <main class="container">
-    <!-- Controls Bar: Search + Category Filter -->
-    <section class="controls-bar" aria-label="Filter and search apps">
+    <!-- 搜尋與分類篩選列 -->
+    <section class="controls-bar" aria-label="篩選與搜尋應用程式">
       <div class="search-box">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input id="searchInput" type="search" placeholder="Search PE &amp; sports apps..." autocomplete="off" />
+        <input id="searchInput" type="search" placeholder="搜尋體育或校隊應用程式..." autocomplete="off" />
       </div>
 
-      <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="App categories">
-        <!-- Rendered dynamically -->
+      <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="應用程式分類">
+        <!-- 動態載入 -->
       </div>
     </section>
 
-    <!-- Manage Mode Banner -->
+    <!-- 管理模式提示橫幅 -->
     <div id="manageBanner" class="manage-banner hidden" role="status">
       <div class="manage-banner-left">
         <span class="pulse-dot"></span>
-        <span><strong>Manage Mode Active:</strong> Click any app card to edit or remove it, or back up your hub.</span>
+        <span><strong>管理模式已開啟：</strong>點擊任何應用程式卡片即可編輯或刪除，亦可備份或更改教師密碼。</span>
       </div>
       <div class="manage-banner-actions">
-        <button id="exportBtn" class="btn btn-ghost btn-sm" type="button">Export JSON</button>
-        <button id="importBtn" class="btn btn-ghost btn-sm" type="button">Import JSON</button>
+        <button id="changePasscodeBtn" class="btn btn-ghost btn-sm" type="button">更改密碼</button>
+        <button id="exportBtn" class="btn btn-ghost btn-sm" type="button">匯出備份</button>
+        <button id="importBtn" class="btn btn-ghost btn-sm" type="button">匯入備份</button>
         <input id="importFileInput" type="file" accept="application/json" class="hidden" />
-        <button id="resetDemoBtn" class="btn btn-ghost btn-sm" type="button">Reset Samples</button>
+        <button id="resetDemoBtn" class="btn btn-ghost btn-sm" type="button">重設範例</button>
       </div>
     </div>
 
-    <!-- App Launcher Grid -->
-    <section id="appGrid" class="app-grid" aria-label="Product Applications">
-      <!-- Rendered dynamically -->
+    <!-- 應用程式圖示格 -->
+    <section id="appGrid" class="app-grid" aria-label="應用程式列表">
+      <!-- 動態載入 -->
     </section>
 
-    <!-- Empty State -->
+    <!-- 空狀態 -->
     <section id="emptyState" class="empty-state hidden">
       <div class="empty-icon">🏅</div>
-      <h2>No apps found</h2>
-      <p id="emptyStateText">Add your first PE or sports team product to start building your hub.</p>
-      <button id="emptyAddBtn" class="btn btn-primary" type="button">+ Add Your First App</button>
+      <h2>找不到相關應用程式</h2>
+      <p id="emptyStateText">新增你的第一個體育科或校隊自製產品，建立專屬啟動中心。</p>
+      <button id="emptyAddBtn" class="btn btn-primary" type="button">+ 新增第一個應用程式</button>
     </section>
   </main>
 
-  <!-- Add / Edit App Modal -->
+  <!-- 新增 / 編輯應用程式彈窗 -->
   <div id="appModalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <div class="modal-header">
-        <h2 id="modalTitle">Add New Product App</h2>
-        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Close modal">
+        <h2 id="modalTitle">新增產品應用程式</h2>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="關閉視窗">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -111,106 +158,138 @@
       <form id="appForm" class="modal-body">
         <input type="hidden" id="appIdInput" />
 
-        <!-- Live Icon Preview -->
+        <!-- 即時圖示預覽 -->
         <div class="preview-strip">
           <div id="previewTile" class="app-icon-tile preview-tile">
             <span id="previewIconContent">🏀</span>
           </div>
           <div class="preview-meta">
-            <div id="previewName" class="preview-name">New Product App</div>
-            <div id="previewCategory" class="preview-category">PE Lessons</div>
+            <div id="previewName" class="preview-name">新產品應用程式</div>
+            <div id="previewCategory" class="preview-category">體育科教學</div>
           </div>
         </div>
 
         <div class="form-grid">
           <div class="form-group">
-            <label for="appNameInput">App Name <span class="req">*</span></label>
-            <input id="appNameInput" type="text" placeholder="e.g., Basketball Playbook" maxlength="40" required />
+            <label for="appNameInput">應用程式名稱 <span class="req">*</span></label>
+            <input id="appNameInput" type="text" placeholder="例如：籃球校隊戰術板" maxlength="40" required />
           </div>
 
           <div class="form-group">
-            <label for="appCategoryInput">Category</label>
-            <input id="appCategoryInput" type="text" list="categorySuggestions" placeholder="e.g., PE Lessons, Sports Team" maxlength="24" />
+            <label for="appCategoryInput">分類</label>
+            <input id="appCategoryInput" type="text" list="categorySuggestions" placeholder="例如：體育科教學、校隊訓練" maxlength="24" />
             <datalist id="categorySuggestions">
-              <option value="PE Lessons"></option>
-              <option value="Sports Teams"></option>
-              <option value="Fitness & Testing"></option>
-              <option value="Tournaments"></option>
-              <option value="Team Admin"></option>
+              <option value="體育科教學"></option>
+              <option value="校隊訓練"></option>
+              <option value="體適能測試"></option>
+              <option value="賽事管理"></option>
+              <option value="隊務行政"></option>
             </datalist>
           </div>
         </div>
 
         <div class="form-group">
-          <label for="appUrlInput">App URL / Link <span class="req">*</span></label>
+          <label for="appUrlInput">應用程式網址 / 連結 <span class="req">*</span></label>
           <input id="appUrlInput" type="text" placeholder="https://your-app-link.com" required />
         </div>
 
         <div class="form-group">
-          <label for="appDescInput">Short Description</label>
-          <input id="appDescInput" type="text" placeholder="Optional brief note (e.g., Track beep test scores &amp; attendance)" maxlength="80" />
+          <label for="appDescInput">簡介說明</label>
+          <input id="appDescInput" type="text" placeholder="選填簡短備註（例如：記錄體適能測試成績與出席率）" maxlength="80" />
         </div>
 
-        <!-- Icon Picker -->
+        <!-- 圖示選擇器 -->
         <div class="form-group">
           <div class="label-row">
-            <label>App Icon</label>
+            <label>應用程式圖示</label>
             <div class="icon-source-tabs">
-              <button type="button" class="mini-tab active" data-icon-mode="emoji">Sports Icons</button>
-              <button type="button" class="mini-tab" data-icon-mode="image">Custom Image</button>
+              <button type="button" class="mini-tab active" data-icon-mode="emoji">體育圖示</button>
+              <button type="button" class="mini-tab" data-icon-mode="image">自訂圖片</button>
             </div>
           </div>
 
           <div id="emojiPickerPanel" class="emoji-grid">
-            <!-- Rendered by JS -->
+            <!-- JS 動態載入 -->
           </div>
 
           <div id="imagePickerPanel" class="image-upload-panel hidden">
             <div class="image-upload-row">
-              <input id="appImageUrlInput" type="text" placeholder="Paste image URL or upload a logo..." />
+              <input id="appImageUrlInput" type="text" placeholder="貼上圖片網址，或按右側上傳標誌..." />
               <label class="btn btn-secondary btn-sm upload-label">
-                Upload
+                上傳圖片
                 <input id="appImageFileInput" type="file" accept="image/*" class="hidden" />
               </label>
             </div>
-            <p class="helper-text">Tip: Square PNG or SVG logos look sharpest on app icons.</p>
+            <p class="helper-text">小提示：正方形 PNG 或 SVG 圖示顯示效果最清晰。</p>
           </div>
         </div>
 
-        <!-- Color Picker -->
+        <!-- 顏色選擇器 -->
         <div class="form-group">
-          <label>Icon Background Color</label>
+          <label>圖示背景顏色</label>
           <div class="color-picker-row">
             <div id="colorSwatches" class="color-swatches">
-              <!-- Rendered by JS -->
+              <!-- JS 動態載入 -->
             </div>
-            <label class="custom-color-trigger" title="Pick custom color">
+            <label class="custom-color-trigger" title="選擇自訂顏色">
               <input id="customColorInput" type="color" value="#2563eb" />
-              <span>Custom</span>
+              <span>自訂</span>
             </label>
           </div>
         </div>
 
-        <!-- Open Target -->
+        <!-- 開啟方式 -->
         <div class="form-group checkbox-row">
           <label class="toggle-label">
             <input id="openNewTabInput" type="checkbox" checked />
-            <span>Open app in a new browser tab</span>
+            <span>在新分頁開啟應用程式</span>
           </label>
         </div>
 
         <div class="modal-footer">
-          <button id="deleteAppBtn" class="btn btn-danger hidden" type="button">Delete App</button>
+          <button id="deleteAppBtn" class="btn btn-danger hidden" type="button">刪除應用</button>
           <div class="modal-footer-right">
-            <button id="cancelModalBtn" class="btn btn-secondary" type="button">Cancel</button>
-            <button id="saveAppBtn" class="btn btn-primary" type="submit">Save App</button>
+            <button id="cancelModalBtn" class="btn btn-secondary" type="button">取消</button>
+            <button id="saveAppBtn" class="btn btn-primary" type="submit">儲存</button>
           </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- 更改教師密碼彈窗 -->
+  <div id="passcodeModalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="passcodeModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="passcodeModalTitle">更改教師密碼</h2>
+        <button id="closePasscodeModalBtn" class="icon-btn" type="button" aria-label="關閉視窗">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="passcodeForm" class="modal-body">
+        <div class="form-group">
+          <label for="newPasscodeInput">新教師密碼（至少 4 個字元）<span class="req">*</span></label>
+          <input id="newPasscodeInput" type="password" minlength="4" maxlength="32" placeholder="輸入新密碼" required />
+        </div>
+        <div class="form-group">
+          <label for="confirmPasscodeInput">確認新密碼 <span class="req">*</span></label>
+          <input id="confirmPasscodeInput" type="password" minlength="4" maxlength="32" placeholder="再次輸入新密碼" required />
+        </div>
+        <p id="passcodeFormError" class="lock-error hidden">兩次輸入的密碼不一致。</p>
+        <div class="modal-footer">
+          <div class="modal-footer-right">
+            <button id="cancelPasscodeModalBtn" class="btn btn-secondary" type="button">取消</button>
+            <button class="btn btn-primary" type="submit">儲存新密碼</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 提示訊息 -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
